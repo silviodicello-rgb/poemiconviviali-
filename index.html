@@ -1,0 +1,713 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>L'ultimo viaggio di Pascoli</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Pagina di studio e di lavagna su 49 versi scelti da L'ultimo viaggio di Giovanni Pascoli (Poemi conviviali): l'Eroe e un compagno arrivano all'antro di un pastore. Testo diviso in sequenze con lenti su suoni, figure, temi, parole e rimandi all'Odissea, parafrasi, guida, glossario, domande di ripasso e quiz. Per studiare e per la LIM, letteratura italiana alle superiori.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Layout: un grande testo sulla sinistra, a destra la nuvoletta con la nota e la sequenza. Sulla LIM tutto resta visibile senza scorrere in orizzontale. */
+:root {
+  --bg: #eef1f2;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --muted: #55626f;
+  --line: #c8d1d8;
+  --accent: #1d5c8a;
+  --accent-ink: #ffffff;
+  --suono: #0b7a78;  --suono-bg: rgba(11,122,120,.16);
+  --figura: #8a3a8f; --figura-bg: rgba(138,58,143,.15);
+  --imm: #8a6200;    --imm-bg: rgba(200,150,0,.22);
+  --less: #4a5f7a;   --less-bg: rgba(74,95,122,.15);
+  --odi: #9a3f24;    --odi-bg: rgba(154,63,36,.13);
+  --ok: #1d7a46; --bad: #b3261e;
+  --pen1: rgba(255,220,0,.55); --pen2: rgba(80,200,120,.45); --pen3: rgba(255,120,160,.45);
+  --font-ui: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-poem: "Literata", Georgia, "Times New Roman", serif;
+  --vs: 1.9rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12181f; --surface: #1a222b; --ink: #e8edf1; --muted: #9aa8b5; --line: #31404e;
+    --accent: #6fb4e3; --accent-ink: #0d1822;
+    --suono: #4fd1c9; --suono-bg: rgba(79,209,201,.2);
+    --figura: #e08ee6; --figura-bg: rgba(224,142,230,.2);
+    --imm: #f0c040; --imm-bg: rgba(240,192,64,.22);
+    --less: #9db4d0; --less-bg: rgba(157,180,208,.2);
+    --odi: #f0a27f; --odi-bg: rgba(240,162,127,.2);
+    --ok: #6fd49b; --bad: #ff8f87;
+    --pen1: rgba(255,220,0,.4); --pen2: rgba(80,200,120,.4); --pen3: rgba(255,120,160,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12181f; --surface: #1a222b; --ink: #e8edf1; --muted: #9aa8b5; --line: #31404e;
+  --accent: #6fb4e3; --accent-ink: #0d1822;
+  --suono: #4fd1c9; --suono-bg: rgba(79,209,201,.2);
+  --figura: #e08ee6; --figura-bg: rgba(224,142,230,.2);
+  --imm: #f0c040; --imm-bg: rgba(240,192,64,.22);
+  --less: #9db4d0; --less-bg: rgba(157,180,208,.2);
+  --odi: #f0a27f; --odi-bg: rgba(240,162,127,.2);
+  --ok: #6fd49b; --bad: #ff8f87;
+  --pen1: rgba(255,220,0,.4); --pen2: rgba(80,200,120,.4); --pen3: rgba(255,120,160,.4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 18px; line-height: 1.5;
+  padding-block: 12px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1500px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
+.top h1 { margin: 0; font-family: var(--font-poem); font-size: 1.5rem; font-weight: 600; letter-spacing: .01em; text-wrap: balance; }
+.top .sub { color: var(--muted); font-size: .95rem; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; min-width: 0; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.group > .lbl { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.chip { border: 2px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 14px; font-size: .95rem; }
+.chip[aria-pressed="true"] { border-color: currentColor; font-weight: 700; }
+.chip[data-k="s"] { color: var(--suono); } .chip[data-k="s"][aria-pressed="true"] { background: var(--suono-bg); }
+.chip[data-k="f"] { color: var(--figura); } .chip[data-k="f"][aria-pressed="true"] { background: var(--figura-bg); }
+.chip[data-k="c"] { color: var(--imm); } .chip[data-k="c"][aria-pressed="true"] { background: var(--imm-bg); }
+.chip[data-k="l"] { color: var(--less); } .chip[data-k="l"][aria-pressed="true"] { background: var(--less-bg); }
+.chip[data-k="a"] { color: var(--odi); } .chip[data-k="a"][aria-pressed="true"] { background: var(--odi-bg); }
+.pen { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); padding: 0; }
+.pen[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
+.pen[data-p="1"] { background: var(--pen1); } .pen[data-p="2"] { background: var(--pen2); } .pen[data-p="3"] { background: var(--pen3); }
+.pen[data-p="x"] { background: var(--surface); font-weight: 700; font-size: .85rem; }
+.btn { border: 2px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 12px; }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+
+.poem { font-family: var(--font-poem); font-size: var(--vs); line-height: 1.55; }
+.stanza { display: block; margin-bottom: 1em; padding: 6px 0; }
+.verses { display: flex; flex-direction: column; min-width: 0; }
+.v { display: block; position: relative; overflow-wrap: anywhere; padding-right: 2.6rem; }
+.v[data-n]::before { content: attr(data-n); position: absolute; right: 0; top: .45em; font-family: var(--font-ui); font-size: .42em; color: var(--muted); width: 2rem; text-align: right; }
+.w, .a { border-radius: 4px; padding: 0 1px; }
+.a { text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.lens-s .a[data-k="s"] { background: var(--suono-bg); text-decoration: underline wavy var(--suono); cursor: pointer; }
+.lens-f .a[data-k="f"] { background: var(--figura-bg); text-decoration: underline var(--figura); cursor: pointer; }
+.lens-c .a[data-k="c"] { background: var(--imm-bg); text-decoration: underline dotted var(--imm); cursor: pointer; }
+.lens-l .a[data-k="l"] { background: var(--less-bg); text-decoration: underline dashed var(--less); cursor: pointer; }
+.lens-a .a[data-k="a"] { background: var(--odi-bg); text-decoration: underline double var(--odi); cursor: pointer; }
+.a.sel { outline: 3px solid var(--accent); }
+.mk1 { background: var(--pen1) !important; } .mk2 { background: var(--pen2) !important; } .mk3 { background: var(--pen3) !important; }
+.pen-on .w, .pen-on .a { cursor: cell; }
+.pen-on .w:hover, .pen-on .a:hover { outline: 2px dashed var(--muted); }
+
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cloud { border-radius: 18px; border: 2px solid var(--accent); position: relative; background: var(--surface); }
+.cloud::after { content: ""; position: absolute; left: 36px; bottom: -13px; width: 22px; height: 22px; background: var(--surface); border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); }
+.cloud .tag { display: inline-block; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 1px 10px; border: 2px solid currentColor; margin-bottom: 6px; }
+.cloud .tag.s { color: var(--suono); } .cloud .tag.f { color: var(--figura); } .cloud .tag.c { color: var(--imm); } .cloud .tag.l { color: var(--less); } .cloud .tag.a { color: var(--odi); }
+.cloud .word { font-family: var(--font-poem); font-size: 1.35rem; font-weight: 600; margin: 0 0 4px; }
+.cloud p { margin: 0; font-size: 1.1rem; }
+.hint { color: var(--muted); }
+.side p { margin: 0 0 8px; }
+.leg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; color: var(--muted); margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav button { border: 2px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 8px; font-size: 1rem; }
+.nav button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.search { border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; font: inherit; width: 11rem; }
+.hit { background: var(--pen1) !important; outline: 2px solid var(--ink); }
+.count { font-size: .9rem; color: var(--muted); }
+.seqhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 26px 0 8px; padding: 8px 10px; border-left: 5px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; width: 100%; text-align: left; border-top: 0; border-right: 0; border-bottom: 0; font-family: var(--font-ui); }
+.seq:first-child .seqhead { margin-top: 0; }
+.seqhead .sn { font-weight: 700; font-size: 1.05rem; }
+.seqhead .sr { color: var(--muted); font-size: .9rem; }
+.seq.cur .seqhead { background: var(--surface); outline: 2px solid var(--accent); }
+.seq.dim { opacity: .22; }
+.sidebar { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 900px) { .sidebar { position: static; max-height: none; } }
+.seqinfo h2 { margin: 0 0 4px; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.seqinfo .ttl { font-family: var(--font-poem); font-size: 1.25rem; font-weight: 600; margin: 0 0 2px; }
+.seqinfo .rng { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+.seqinfo .par { padding: 10px 12px; background: var(--bg); border-radius: 8px; font-family: var(--font-poem); font-size: 1.02rem; line-height: 1.6; }
+.seqinfo ul { margin: 6px 0 0; padding-left: 1.2rem; } .seqinfo li { margin-bottom: 6px; }
+.seqinfo h3 { margin: 12px 0 4px; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.docs { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.docs h2 { margin: 0 0 8px; font-family: var(--font-poem); font-size: 1.5rem; }
+.docs p { margin: 0 0 10px; max-width: 72ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.cards .c { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg); min-width: 0; }
+.cards .c h3 { margin: 0 0 4px; font-size: 1.05rem; } .cards .c p { margin: 0; font-size: .98rem; }
+.map { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.map button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 12px; display: grid; grid-template-columns: 2.2rem minmax(0,1fr); gap: 2px 10px; }
+.map button:hover { border-color: var(--accent); }
+.map .mn { font-weight: 700; color: var(--accent); grid-row: span 2; align-self: center; font-size: 1.2rem; }
+.map .mt { font-weight: 700; } .map .ms { color: var(--muted); font-size: .92rem; }
+.gl { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0,1fr); gap: 8px 16px; margin: 12px 0 0; }
+.gl dt { font-family: var(--font-poem); font-weight: 600; } .gl dd { margin: 0; }
+.gl .cat { display: inline-block; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; margin-left: 6px; font-family: var(--font-ui); }
+.cat.l { color: var(--less); } .cat.a { color: var(--odi); } .cat.f { color: var(--figura); }
+@media (max-width: 600px) { .gl { grid-template-columns: minmax(0,1fr); } }
+.oq { border-top: 1px solid var(--line); padding: 12px 0; } .oq:first-of-type { border-top: 0; }
+.oq .qt { margin: 0 0 8px; font-weight: 700; font-size: 1.08rem; }
+.opt { display: block; width: 100%; text-align: left; border: 2px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.ok { border-color: var(--ok); background: var(--bg); font-weight: 700; } .opt.no { border-color: var(--bad); }
+.why { margin: 8px 0 0; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; }
+.score { font-weight: 700; }
+.note { color: var(--muted); font-size: .9rem; }
+</style>
+<div class="wrap">
+  <header class="top">
+    <h1>L'ultimo viaggio · Nell'antro</h1>
+    <span class="sub">Giovanni Pascoli · Poemi conviviali · 49 versi scelti</span>
+  </header>
+  <nav class="nav" id="nav" role="tablist" aria-label="Sezioni">
+    <button role="tab" data-t="testo" aria-selected="true">Testo</button>
+    <button role="tab" data-t="guida" aria-selected="false">Guida</button>
+    <button role="tab" data-t="glossario" aria-selected="false">Glossario</button>
+    <button role="tab" data-t="ripasso" aria-selected="false">Ripasso</button>
+  </nav>
+
+  <section class="panel" id="p-testo">
+    <div class="grid">
+      <div class="card">
+        <div class="tools">
+          <div class="group" role="group" aria-label="Lenti">
+            <span class="lbl">Lenti</span>
+            <button class="chip" data-k="s" aria-pressed="false">Suoni</button>
+            <button class="chip" data-k="f" aria-pressed="false">Figure</button>
+            <button class="chip" data-k="c" aria-pressed="false">Temi e immagini</button>
+            <button class="chip" data-k="l" aria-pressed="false">Parole</button>
+            <button class="chip" data-k="a" aria-pressed="false">Odissea e rimandi</button>
+            <button class="btn" id="all">Tutte</button>
+          </div>
+          <div class="group" role="group" aria-label="Pennarello">
+            <span class="lbl">Pennarello</span>
+            <button class="pen" data-p="1" aria-label="Giallo" aria-pressed="false"></button>
+            <button class="pen" data-p="2" aria-label="Verde" aria-pressed="false"></button>
+            <button class="pen" data-p="3" aria-label="Rosa" aria-pressed="false"></button>
+            <button class="pen" data-p="x" aria-label="Spegni il pennarello" aria-pressed="true">Off</button>
+            <button class="btn" id="clear">Cancella segni</button>
+          </div>
+          <div class="group" role="group" aria-label="Cerca e dimensione">
+            <label class="lbl" for="q">Cerca</label>
+            <input class="search" id="q" type="search" placeholder="es. monte" autocomplete="off">
+            <span class="count" id="cnt"></span>
+            <button class="btn" id="smaller" aria-label="Testo più piccolo">A−</button>
+            <button class="btn" id="bigger" aria-label="Testo più grande">A+</button>
+          </div>
+        </div>
+        <p class="note">Tocca il titolo di una sequenza per isolarla e aprire a destra riassunto, parafrasi e punti da notare. Con una lente accesa, tocca una parola evidenziata per aprire la nota. I numeri dei versi sono quelli della selezione (1-49), non del poemetto.</p>
+        <div class="poem" id="poem"></div>
+      </div>
+      <aside class="side sidebar">
+        <div class="card cloud" id="cloud"><p class="hint">Accendi una lente e tocca una parola evidenziata: qui compare la nota.</p></div>
+        <div class="card seqinfo" id="seqinfo"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="panel" id="p-guida" hidden>
+    <div class="docs" id="guida"></div>
+  </section>
+
+  <section class="panel" id="p-glossario" hidden>
+    <div class="docs"><div class="card">
+      <h2>Glossario</h2>
+      <div class="tools" style="border-bottom:0;margin-bottom:0;padding-bottom:0">
+        <div class="group" role="group" aria-label="Filtro">
+          <button class="chip gf" data-g="all" aria-pressed="true">Tutti</button>
+          <button class="chip gf" data-g="l" aria-pressed="false" style="color:var(--less)">Parole</button>
+          <button class="chip gf" data-g="a" aria-pressed="false" style="color:var(--odi)">Odissea e rimandi</button>
+          <label class="lbl" for="gq">Cerca</label>
+          <input class="search" id="gq" type="search" placeholder="una parola" autocomplete="off">
+        </div>
+      </div>
+      <dl class="gl" id="gl"></dl>
+    </div></div>
+  </section>
+
+  <section class="panel" id="p-ripasso" hidden>
+    <div class="docs">
+      <div class="card"><h2>Domande di ripasso</h2><div id="open"></div></div>
+      <div class="card"><h2>Quiz</h2><p class="score" id="score"></p><div id="quiz"></div><button class="btn" id="redo">Ricomincia</button></div>
+      <p class="note">Le note, le parafrasi e le domande sono rielaborazioni scritte per questa pagina. Dove il testo è ambiguo la nota lo dice («lettura», «probabile»): conviene confrontare con il commento del manuale e con il poemetto completo. Nella selezione fornita una strofa compariva due volte (vv. 32-39): qui è data una volta sola.</p>
+    </div>
+  </section>
+</div>
+<script>
+// {{testo|k|nota}} k: s suoni, f figure, c temi e immagini, l lessico, a Odissea e rimandi
+var SEQ = [];
+SEQ.push({ t: "Verso l'antro", sum: "L'Eroe lascia i compagni alla nave. Qualcuno va avanti da solo verso l'antro, per vedere il pastore senza essere visto.",
+  par: "Disse ai compagni di restare presso la nave e di sorvegliarla. E quello (il testo non lo nomina) si avviava già verso l'antro, tutto solo, per vedere il pastore senza essere visto, nel momento in cui questi avrebbe condotto le greggi al monte fischiando.",
+  da: ["La selezione comincia a metà frase: chi sia il soggetto di «disse» e di «movea» non è scritto. Al v. 7 compaiono due figure, «il pitocco» e «l'Eroe»: chi siano va verificato sul testo completo.", "«Nave» ritorna al v. 48, nell'ultima frase del brano: il brano si apre e si chiude sulla nave.", "Il motivo dell'azione è un desiderio di vista: «vedere non veduto». Poi tutta la scena dopo sarà fatta di suoni."],
+  st: [
+    ["ai {{compagni|c|I marinai che stanno sulla nave. Vengono lasciati indietro: all'antro vanno soltanto due persone (v. 6). Nel testo scelto non hanno nome.}} disse di restare",
+     "presso la {{nave|c|Il luogo sicuro da custodire. La parola torna al v. 48 («Per nave ci vien… il male»): all'inizio la nave è protezione, alla fine è la strada da cui arriva il pericolo (lettura).}} e di {{guardar la nave|f|Ripetizione: «nave» due volte nello stesso verso. L'insistenza dà il tono di un ordine pratico e secco.}}.",
+     "Ed egli all'{{antro|a|La caverna. Nell'Odissea (libro IX) è la casa del Ciclope Polifemo, piena di greggi e di formaggi. Nel brano compare cinque volte: vv. 3, 7, 25 (due volte), 35.}} già movea, {{soletto|l|Diminutivo di «solo»: tutto solo. Il suffisso dà un tono quasi tenero a un'impresa rischiosa (lettura).}},",
+     "per lui {{vedere non veduto|f|Polittoto: la stessa radice in due forme (vedere, veduto) con senso opposto. Dice il desiderio di osservare senza essere osservato.}}, quando",
+     "{{parasse|l|Dal verbo «parare», nel senso toscano di spingere avanti le bestie. Significato ricavato dal contesto: «conducesse».}} i greggi {{sufolando|s|Fischiando con un fischio acuto: è il richiamo del pastore alle bestie. Il fischio ritorna ai vv. 20 e 31.}} al monte."]
+  ]});
+SEQ.push({ t: "Nell'antro vuoto", sum: "L'Eroe sorride e i due arrivano all'antro. Il padrone non c'è: è al monte con le greggi. Dentro ci sono i graticci pieni di formaggi.",
+  par: "L'Eroe sorrise e i due si mossero insieme, il mendicante e l'Eroe, e arrivarono all'antro. Dentro lui non c'era: stava pascolando sul monte le greggi grasse. E i due, stupiti, vedevano graticci pieni di formaggi.",
+  da: ["Il primo particolare che vedono è un oggetto di lavoro: il formaggio. Il luogo del mito è una casa di pastori.", "«L'Eroe» è un nome di tipo epico: il personaggio non è ancora chiamato per nome. «Odisseo» comparirà solo al v. 46.", "Il sorriso dell'Eroe non è spiegato: lo si può leggere come quello di chi conosce già la storia di questo luogo."],
+  st: [
+    ["L'{{Eroe|a|Così Pascoli chiama Odisseo: il nome comparirà solo al v. 46. Questo titolo fa del personaggio un «tipo» epico e non un uomo qualunque.}} {{sorrise|c|Un gesto piccolo e senza spiegazione. Si può leggere come il sorriso di chi conosce già il luogo e la storia (lettura).}}, e insieme i due movendo,",
+     "il {{pitocco|l|Mendicante, straccione. Indica uno dei due che entrano nell'antro con l'Eroe. Chi sia nella storia va verificato sul testo completo del poemetto.}} e l'Eroe, giunsero all'antro.",
+     "Dentro {{e'|l|Forma toscana e poetica per «egli»: «dentro egli non era».}} non era. Egli pasceva al monte",
+     "i {{pingui|l|Grassi, ben nutriti. Latinismo (pinguis), detto delle greggi.}} greggi. E i due {{meravigliando|l|Verbo usato senza «si», come nell'italiano antico: «meravigliandosi», cioè stupiti.}}",
+     "vedean {{graticci pieni di formaggi|a|I graticci sono le stuoie su cui si fanno seccare i formaggi. Anche nell'Odissea (libro IX) la caverna è piena di formaggi: un dettaglio da casa di pastori.}},"]
+  ]});
+SEQ.push({ t: "La donna dell'antro", sum: "Dal recinto esce una donna con il bimbo al seno. Dà il benvenuto e chiede chi sono e che merce portano. Il marito torna tra poco.",
+  par: "E da uno dei recinti uscì una donna dalla cintura alta, con il bimbo al seno, e disse: «Ospiti, la gioia sia con voi. Chi siete? Da dove venite? A scambiare qui quale merce? Ma l'uomo è fuori, al monte con le greggi; tornerà tra poco, perché il sole già brucia.»",
+  da: ["Il testo dà la parola alla donna con le virgolette: è l'unico discorso diretto del brano scritto così. Il resto del dialogo è introdotto solo dai due punti.", "La donna è accogliente: saluta con una formula di benvenuto e pensa subito al commercio. Nessun sospetto, nessuna paura.", "Il «gigante» della leggenda è qui «l'uomo»: un marito che lavora fuori e tornerà per il caldo."],
+  st: [
+    ["E d'uno dei {{recinti|l|I chiusi dove stanno le bestie, dentro o accanto all'antro. Il verso è breve (sette sillabe): da controllare sull'edizione se è un verso corto voluto o un effetto del taglio della selezione.}}",
+     "ecco che uscì, con alla {{poppa|l|La mammella: il bimbo è attaccato al seno. Parola toscana e arcaica, concreta.}} il bimbo,",
+     "un'{{altocinta|f|Aggettivo composto («dalla cintura alta»), nello stile degli epiteti omerici (come «moltaccorto» al v. 44). Descrive la donna con un solo tratto.}} femmina, che disse:",
+     "“{{Ospiti|c|Parola chiave: l'ospitalità è il tema dell'episodio omerico, dove il Ciclope tratta male gli ospiti. Qui una donna li accoglie con una formula di benvenuto. Lettura: Pascoli rovescia il mito.}}, gioia sia con voi. Chi siete?",
+     "donde venuti? a {{cambiar qui, qual merce|c|Una domanda da commerciante: gli stranieri arrivano per scambiare merci. La donna non sospetta nulla. La parola «merce» riporta il racconto a un mondo di traffici e di navi.}}?",
+     "Ma {{l'uomo|c|Il pastore è chiamato solo «l'uomo»: senza nome, senza titolo. Il «gigante» della leggenda diventa un marito che sta fuori a lavorare.}} è fuori, con la greggia, al monte;",
+     "tra poco torna, {{ché|l|Perché. Introduce la causa: «perché già brucia il sole».}} già {{brucia il sole|c|Il sole di mezzogiorno, il tempo del caldo e del ritorno delle bestie. Fissa l'episodio in una giornata comune.}}.”"]
+  ]});
+SEQ.push({ t: "Il ritorno del pastore", sum: "Prima si sentono i suoni: belati, zampogna, fischi, vagiti di agnelli. Poi il pastore posa un carico di legna con un gran fragore.",
+  par: "Ed ecco si sentì arrivare un grande belato tremolante, il suono di una zampogna e un fischiare per radunare le pecore sbandate; e nei loro recinti si levò più forte il pianto degli agnelli e dei capretti. Il pastore arrivava e con gran fragore posò fuori dell'antro un grosso carico di legna del bosco, e l'antro ne rimbombò.",
+  da: ["L'arrivo del pastore è costruito quasi solo con i suoni, prima ancora che lo si veda: belato, zampogna, fischio, vagiti, fragore.", "Il pastore ha una zampogna, uno strumento popolare: è un pastore normale e non un mostro. L'unico segno della sua forza è il rumore.", "Il fischio del v. 5 era solo un'attesa; qui diventa una realtà (v. 20)."],
+  st: [
+    ["Ed ecco un grande {{tremulo belato|s|Il belato è «tremulo»: tremolante, con le vocali che vibrano. L'aggettivo (come «grande») annuncia il rumore prima di far vedere il pastore.}}",
+     "s'udì venire, e un suono di {{zampogna|l|Strumento a fiato dei pastori, simile alla cornamusa. Strumento popolare: l'arrivo è quello di un pastore qualunque.}},",
+     "e {{sufolare a pecore sbandate|s|Il fischio per radunare le bestie. Ritorna dal v. 5, dove era solo un'attesa.}}:",
+     "e ne' lor chiusi si levò più forte",
+     "il {{vagir|s|Vagire è il pianto dei neonati. Applicato agli agnelli e ai capretti li rende «piccoli» come bambini e richiama il bimbo al seno del v. 12.}} degli agnelli e dei capretti."],
+    ["Ch'egli veniva, e con {{fragore immenso|s|Il rumore grande: è l'unico tratto che ricorda la taglia del gigante, ma resta un rumore (lettura).}}",
+     "depose un grande {{carico di selva|a|«Selva» è qui la legna del bosco. Nell'Odissea il Ciclope porta un enorme carico di legna secca: il particolare resta, ma è abbassato al lavoro quotidiano di un pastore (lettura).}}",
+     "fuori dell'antro: e ne {{rintronò|s|Rimbombò, risuonò con un rumore sordo e potente. Onomatopea: il verbo imita l'eco dell'antro.}} l'antro."]
+  ]});
+SEQ.push({ t: "Tutti addosso al pastore", sum: "La donna, i figli e le bestie corrono incontro al padrone. Le pecore si pigiano per arrivare ai piccoli: belati, grida e fischi riempiono l'antro.",
+  par: "L'uomo entrò, ma la donna dalla cintura alta gli andò incontro, e lo seguivano i molti figli; e le molte pecore e le capre, strette le une alle altre, erano un ostacolo, nel loro modo di arrivare ai piccoli. E infinito era il belato, e le alte grida, e il fischio.",
+  da: ["La scena è comica e domestica: una famiglia numerosa e un gregge che si pigia per raggiungere i cuccioli.", "Il pastore è accolto come un padre che torna a casa. Nulla suggerisce un mostro.", "Il polisindeto («e… e…») fa sentire l'accumulo dei rumori."],
+  st: [
+    ["E l'uomo entrò, ma l'{{altocinta donna|c|La stessa donna, richiamata con lo stesso aggettivo (v. 13), come un epiteto fisso.}}",
+     "gli venne incontro, e lo {{seguiano|l|Imperfetto con la desinenza in -ano, forma poetica per «seguivano». Come «conoscea», «vivea», «dicea», «sapea», «vedean»: sono forme arcaiche dell'imperfetto.}} i {{figli|c|Il pastore ha una famiglia numerosa. La scena richiama il «nido» pascoliano: casa, madre, figli (lettura).}}",
+     "molti, e le molte pecore e le capre",
+     "l'una all'altra {{addossate|l|Strette, premute le une contro le altre.}} erano {{impaccio|f|Intralcio, ostacolo. Le bestie in massa sono un ostacolo vero: un'immagine concreta e un po' comica.}},",
+     "per arrivare ai piccoli. E {{infinito|f|Iperbole: il belato è «infinito». Il numero e il rumore crescono fino a riempire tutto lo spazio.}}",
+     "{{era il belato, e l'alte grida, e il fischio|f|Polisindeto (e… e…): tre suoni in fila, ciascuno preceduto da «e». L'accumulo dà l'idea della confusione.}}."]
+  ]});
+SEQ.push({ t: "Odisseo e la leggenda", sum: "L'Eroe risponde al pastore: dice di venire da lontano e di conoscere l'antro dai canti dei poeti. Descrive un gigante solitario con un occhio solo.",
+  par: "E il vecchio Eroe rispose al pastore: «Ospite, dimmi. Io sono venuto da lontano, molto lontano; eppure già conoscevo questo antro dal canto dei poeti vaganti. Sapevo di un uomo enorme, un gigante, che viveva in mezzo a infinite greggi bianche, in modo selvaggio, qui sui monti, solo come un gran picco; con un occhio rotondo…»",
+  da: ["L'Eroe è «vecchio»: nel poemetto torna nei luoghi dei suoi viaggi alla fine della vita (da confrontare con il commento).", "Dice di conoscere l'antro dal «canto» dei poeti: cioè dalla letteratura, non da una visita. Il testo non dice se l'Eroe si presenti. Lettura probabile: non si dichiara.", "Nel brano la parola «Ciclope» non compare mai. Il mostro è evocato dai tratti (gigante, picco, un occhio) e il verso 39 si ferma con i puntini."],
+  st: [
+    ["Ed al pastore il {{vecchio Eroe|c|Odisseo è vecchio: nel poemetto torna sui luoghi dei suoi viaggi alla fine della vita. L'età cambia il modo in cui guarda il mito (da confrontare con il commento).}} rispose:",
+     "{{Ospite|l|Dal latino «hospes»: vale sia chi ospita sia chi è ospitato. Qui è il pastore, padrone di casa, a essere chiamato così dall'Eroe.}}, dimmi. Io venni di {{lontano|f|Anadiplosi: «lontano» chiude il v. 33 e apre il v. 34. L'insistenza sottolinea la distanza, di luogo e di tempo.}},",
+     "molto lontano; eppur io già, dal {{canto|c|Il «canto» è la poesia epica. L'Eroe dice di conoscere il luogo dai poemi che lo raccontano.}}",
+     "d'erranti {{aedi|a|I poeti-cantori dell'epica greca, che andavano di luogo in luogo a recitare. Parola greca (aoidós). Lettura: Odisseo conosce la propria storia come racconto di altri.}}, conoscea quest'antro."],
+    ["Io sapea d'un {{enorme uomo gigante|c|Il mostro come lo racconta la leggenda: «enorme» e «gigante» insieme, una ridondanza che ingrandisce. Si oppone all'«uomo» ordinario del v. 16.}}",
+     "che vivea tra {{infinite greggie bianche|f|Iperbole: «infinite» greggi. «Greggie» è un plurale arcaico. La leggenda esagera, la realtà del v. 16 è una «greggia».}},",
+     "{{selvaggiamente|l|Avverbio lungo e raro: il suono dilatato dà l'idea di una vita senza leggi, fuori dalla civiltà.}}, qui su i monti, solo",
+     "come un gran {{picco|f|Similitudine: il gigante è solo come una cima isolata. Il paragone lo assimila al monte e anticipa la spiegazione del «savio» (vv. 40-43).}}; con un occhio {{tondo|c|L'occhio unico e rotondo è il tratto che definisce il Ciclope. Il verso si ferma qui, con i puntini, senza dire la parola «Ciclope».}}..."]
+  ]});
+SEQ.push({ t: "Il monte e l'occhio di fuoco", sum: "Un sapiente raccontava che il monte era il più grande, che di notte si sentivano rimbombi e che sulla cima appariva un occhio di fuoco.",
+  par: "...c'era un sapiente [...] che diceva che (il monte), fra gli altri monti, era il più grande; che nel cuore della notte si sentivano rimbombi e che sulla sua cima appariva un occhio, un rotondo occhio di fuoco…",
+  da: ["Il «savio» offre una spiegazione quasi da naturalista della leggenda: un monte che rimbomba di notte e ha una luce di fuoco in cima. Lettura probabile: un monte con attività vulcanica. Il testo non lo dice.", "Il verso 40 ha una lacuna [...] nella selezione e inizia con puntini: il discorso è spezzato. Da controllare sul testo completo.", "L'«occhio» passa dal volto del gigante alla cima di un monte: il mostro diventa un fenomeno naturale."],
+  st: [
+    ["... un {{savio|l|Un sapiente, un uomo istruito. Nel racconto dell'Eroe offre una versione «ragionata» della leggenda. Il verso ha una lacuna [...] nella selezione: da controllare che cosa dicesse il savio.}} c'era [...] che dicea che tra gli altri monti",
+     "era più grande; e che s'udian {{rimbombi|s|Rumori cupi e ripetuti. Sono i rumori del monte e non di una voce (lettura).}}",
+     "{{nell'alta notte|c|Nel cuore della notte, a notte fonda. Il fenomeno si vede e si sente di notte: è il momento in cui nasce la leggenda (lettura).}}, e che appariva un occhio",
+     "nella sua cima, un tondo {{occhio di fuoco|a|Immagine che dà alla leggenda una spiegazione naturale: rimbombi di notte e una luce di fuoco in cima suggeriscono un monte vulcanico (lettura). Ricorda anche il palo arroventato con cui, nell'Odissea, Odisseo acceca il Ciclope.}}..."]
+  ]});
+SEQ.push({ t: "«Nessuno»", sum: "L'Eroe chiede chi trivellò l'occhio. Il pastore non sa di che parli: nessuno. Poi aggiunge che il male viene solo per nave.",
+  par: "E l'uomo dai molti accorgimenti (Odisseo) chiese al pastore: «E l'occhio, di notte, chi glielo trivellò?» E il pastore rispose a Odisseo: «Sul monte? L'occhio? Trivellò? Nessuno. Ma io non ho visto nulla e non ho sentito niente. Per nave, a volte, ci viene il male, e non da nessun'altra parte.»",
+  da: ["Il nome «Odisseo» compare per la prima volta al v. 46, proprio quando l'Eroe fa la domanda decisiva.", "«Nessuno» è la parola con cui, nell'Odissea, Odisseo ingannò il Ciclope. Qui è una risposta letterale: nessuno ha forato l'occhio, perché non c'è mai stata una vittima. Il pastore non conosce il gioco di parole, il lettore sì.", "L'ultima frase (vv. 48-49) dà un'immagine amara: il male arriva dal mare, con le navi. Lettura: è un colpo contro gli stranieri come l'Eroe stesso."],
+  st: [
+    ["Ed al pastore chiese il {{moltaccorto|a|Epiteto di Odisseo nell'epica omerica («polýmetis», dai molti accorgimenti). Il personaggio è chiamato dalla sua qualità, l'astuzia.}}:",
+     "E l'occhio a lui chi {{trivellò|a|Trivellare è forare con la trivella, girando. Nell'Odissea il palo viene fatto ruotare nell'occhio come un trapano. Il verbo tecnico riporta il racconto epico alla violenza concreta.}} notturno?"],
+    ["Ed il pastore ad {{Odisseo|a|Il nome compare qui per la prima volta; prima era «l'Eroe», «il vecchio Eroe», «il moltaccorto». Arriva nel momento in cui l'Eroe pone la domanda più importante.}} rispose:",
+     "{{Al monte? l'occhio? trivellò?|f|Serie di domande brevi: il pastore ripete le parole dell'altro con tono di stupore. È una figura di ripresa (eco): per lui quelle cose non hanno senso.}} {{Nessuno|a|Nell'Odissea (libro IX) Odisseo dice al Ciclope di chiamarsi «Nessuno» e, quando gli altri Ciclopi chiedono chi l'ha ferito, il Ciclope risponde «Nessuno». Qui la parola è una risposta letterale. Lettura: il pastore non sa del gioco di parole, il lettore sì.}}."],
+    ["Ma {{nulla io vidi, e niente udii|f|Doppia negazione con due sinonimi (nulla, niente) e due verbi (vidi, udii): una negazione totale. Sono i due sensi che avevano guidato la scena: la vista del v. 4 e i suoni dei vv. 18-31.}}. Per nave",
+     "ci vien talvolta, e {{non altronde|l|«Altronde»: da altra parte. «Non altronde»: da nessun'altra parte. Il male viene solo dal mare.}}, il {{male|c|Parola finale del brano. Lettura: il vero pericolo arriva con gli stranieri sulle navi, come l'Eroe stesso; il mostro della leggenda non c'è, il male sì.}}."]
+  ]});
+var META = {
+  titolo: "L'ultimo viaggio", autore: "Giovanni Pascoli", coll: "Poemi conviviali",
+  metro: "Endecasillabi sciolti: nel brano scelto non c'è rima. Molti enjambement (per esempio vv. 3-4, 4-5, 34-35, 38, 48-49). Il v. 11 («E d'uno dei recinti») è più corto degli altri: controllare sull'edizione se è un verso breve voluto o l'effetto del taglio della selezione."
+};
+var GUIDA = [
+  { h: "Di che cosa parla", p: [
+    "L'Eroe lascia i compagni presso la nave e va verso un antro. Dentro il pastore non c'è, ma ci sono i formaggi e una donna con un bimbo, che dà il benvenuto. Poi arriva il pastore, con tutto il suo gregge, e la casa si riempie di suoni.",
+    "Allora l'Eroe, che è vecchio, parla al pastore di un gigante con un occhio solo, che conosce dai canti dei poeti, e del monte con un occhio di fuoco. Alla domanda «chi trivellò l'occhio?» il pastore risponde: nessuno. E aggiunge che il male arriva soltanto per nave."
+  ]},
+  { h: "I temi", cards: [
+    ["Il mito e la realtà", "Il Ciclope della leggenda non c'è: al suo posto un pastore con moglie, figli e formaggi. Il brano confronta la leggenda con quello che si trova."],
+    ["Il vecchio Eroe", "Odisseo è vecchio e ripercorre i luoghi dei suoi viaggi (da confrontare con il commento). Il tema è la verifica del proprio mito."],
+    ["L'ospitalità", "La donna accoglie gli ospiti con il benvenuto. Nell'Odissea il Ciclope divora gli ospiti: Pascoli rovescia la scena (lettura)."],
+    ["Il suono", "L'arrivo del pastore è fatto di belati, zampogna, fischi e vagiti. La presenza del gigante è ridotta a un fragore."],
+    ["La vita comune", "Graticci, greggi, recinti, figli, legna: il brano insiste sulle cose di tutti i giorni, accanto alla paura del mito."],
+    ["«Nessuno»", "La parola che nell'epica era un inganno diventa una verità: nessuno ha acceso quell'occhio, perché la storia non è accaduta."]
+  ]},
+  { h: "Come è costruito", p: [
+    "Il brano ha tre momenti: l'avvicinamento e l'incontro con la donna (vv. 1-17); l'arrivo del pastore e la confusione dell'antro (vv. 18-31); il dialogo tra l'Eroe e il pastore, fino a «Nessuno» (vv. 32-49).",
+    "I primi due momenti lavorano sui sensi (vedere, sentire); il terzo sul linguaggio: la leggenda raccontata, la domanda, la risposta."
+  ]},
+  { h: "Parole che ritornano", cards: [
+    ["Antro", "Ricorre cinque volte (vv. 3, 7, 25 due volte, 35). È il luogo del mito e, insieme, una casa."],
+    ["Monte", "Vv. 5, 8, 16, 38, 40, 47: il pastore va «al monte» e la leggenda parla di un monte più grande degli altri."],
+    ["Occhio", "Vv. 39, 42, 43, 45, 47: dal «tondo occhio» del gigante all'«occhio di fuoco» sul monte, fino all'«occhio» trivellato di cui il pastore non sa nulla."],
+    ["Nave", "Vv. 2 (due volte) e 48: all'inizio la nave è da custodire, alla fine è la via da cui arriva il male."],
+    ["Fischio", "«Sufolando» (v. 5), «sufolare» (v. 20), «fischio» (v. 31): il richiamo del pastore è annunciato, poi sentito, poi si perde nel frastuono."]
+  ]},
+  { h: "Lingua e stile", p: [
+    "Registro alto e registro popolare convivono: epiteti omerici («altocinta», «moltaccorto»), parole rare («pingui», «rintronò», «vagir») e forme toscane («e'», «ché», «poppa»).",
+    "Imperfetti in -ea e -ano (conoscea, sapea, vivea, dicea, vedean, seguiano, s'udian): forme arcaiche che danno il tono dell'epica.",
+    "Figure ricorrenti: polittoto («vedere non veduto»), anadiplosi («di lontano, / molto lontano»), polisindeto («e l'alte grida, e il fischio»), iperbole («infinite greggie»), eco («Al monte? l'occhio? trivellò?»).",
+    "Nel testo fornito il discorso diretto è introdotto da due punti e senza virgolette; solo la donna ha i caporali. Il v. 39 e il v. 43 si chiudono con i puntini: il verso resta sospeso."
+  ]},
+  { h: "Rimandi letterari", cards: [
+    ["Odissea, libro IX", "L'episodio del Ciclope: l'antro, i formaggi, il carico di legna, il palo arroventato, il nome «Nessuno»."],
+    ["Poemi conviviali", "La raccolta (1904) in cui Pascoli rilegge il mondo classico. «L'ultimo viaggio» è un poemetto in cui Odisseo ripercorre le tappe del suo viaggio (da confrontare con il manuale)."],
+    ["Dante", "L'«ultimo viaggio» di Ulisse è un tema anche dell'Inferno XXVI. È un rimando tradizionale da confrontare con il manuale."],
+    ["Altre poesie di Pascoli", "Il nido, la casa e la famiglia sono un tema pascoliano; qui compaiono dentro l'antro (lettura). Si possono confrontare con «Il ciocco»."]
+  ]}
+];
+var GLOSS = [
+  ["addossate", "l", "Strette, premute le une contro le altre."],
+  ["aedi", "a", "Poeti-cantori dell'epica greca che andavano di luogo in luogo (aoidós)."],
+  ["altocinta", "f", "Aggettivo composto: «dalla cintura alta». Epiteto di sapore omerico."],
+  ["altronde", "l", "Da altra parte. «Non altronde»: da nessun'altra parte."],
+  ["antro", "a", "Caverna. Nell'Odissea è la casa del Ciclope."],
+  ["belato", "l", "Il verso della pecora."],
+  ["carico di selva", "a", "Carico di legna del bosco. Nell'Odissea il Ciclope porta un enorme carico di legna secca."],
+  ["ché", "l", "Perché."],
+  ["donde", "l", "Da dove."],
+  ["e'", "l", "Egli (forma toscana)."],
+  ["Eroe (l')", "a", "Titolo con cui Pascoli chiama Odisseo nel brano, prima di dire il nome (v. 46)."],
+  ["fragore", "l", "Rumore forte e prolungato."],
+  ["graticci", "a", "Stuoie di canne su cui si fanno seccare i formaggi."],
+  ["greggia / greggi / greggie", "l", "Gregge; greggi e greggie sono plurali o forme poetiche."],
+  ["meravigliando", "l", "Meravigliandosi, stupiti (senza «si», come nell'italiano antico)."],
+  ["moltaccorto", "a", "Epiteto di Odisseo («dai molti accorgimenti»), dal greco polýmetis."],
+  ["Nessuno", "a", "Il nome falso che Odisseo dà al Ciclope nell'Odissea (libro IX)."],
+  ["Odisseo", "a", "Nome greco di Ulisse; nel brano compare solo al v. 46."],
+  ["ospite", "l", "Dal latino hospes: chi ospita e chi è ospitato."],
+  ["parasse", "l", "Dal verbo «parare» nel senso toscano di spingere avanti le bestie: «conducesse»."],
+  ["picco", "l", "Cima di monte aguzza e isolata."],
+  ["pingui", "l", "Grassi, ben nutriti."],
+  ["pitocco", "l", "Mendicante, straccione."],
+  ["poppa", "l", "Mammella."],
+  ["recinti", "l", "I chiusi dove stanno le bestie."],
+  ["rintronò", "l", "Rimbombò, risuonò con rumore sordo e potente."],
+  ["savio", "l", "Sapiente, uomo istruito."],
+  ["seguiano", "l", "Seguivano (imperfetto poetico in -ano)."],
+  ["soletto", "l", "Tutto solo (diminutivo di «solo»)."],
+  ["sufolare", "l", "Fischiare; qui è il richiamo del pastore alle bestie."],
+  ["trivellare", "a", "Forare con la trivella, girando. Nell'Odissea il palo ruota nell'occhio come un trapano."],
+  ["vagire", "l", "Piangere come un neonato."],
+  ["zampogna", "l", "Strumento a fiato dei pastori, simile alla cornamusa."]
+];
+var OPEN = [
+  ["Come è costruito l'arrivo del pastore (vv. 18-31)? Che cosa si vede e che cosa si sente?", "Quasi tutto è sonoro: belato tremulo, zampogna, fischio, vagiti di agnelli, fragore del carico di legna, l'antro che rintrona. Per un lungo tratto il pastore non si vede: si sente. L'unico segno della sua forza è il rumore."],
+  ["Con quali dettagli Pascoli rende «normale» il pastore?", "Con la moglie e il bimbo al seno, i molti figli, i formaggi sui graticci, la zampogna, il carico di legna, le bestie che si pigiano per arrivare ai piccoli. Sono immagini della vita quotidiana, non di un mostro."],
+  ["Che cosa dice l'Eroe di conoscere l'antro e come? (vv. 33-39)", "Dice di venire da molto lontano ma di conoscere l'antro «dal canto d'erranti aedi». Descrive un uomo enorme, un gigante solitario come un picco, con un occhio rotondo. Il testo non dice se si presenti: lettura probabile, non si dichiara."],
+  ["Che cosa racconta il «savio» (vv. 40-43)? Che cosa dice il testo e che cosa è lettura?", "Il testo dice che il monte era il più grande, che di notte si sentivano rimbombi e che sulla cima appariva un occhio di fuoco. La lettura probabile è che il racconto descriva un monte vulcanico, così la leggenda ha una spiegazione naturale; il testo non lo dice."],
+  ["Perché «Nessuno» (v. 47) è una risposta ironica?", "Nell'Odissea «Nessuno» è il nome falso con cui Odisseo inganna il Ciclope. Qui il pastore non conosce l'inganno e risponde alla lettera: nessuno ha trivellato l'occhio, perché non è accaduto. Il lettore capisce l'ironia, il pastore no."],
+  ["Che cosa significa «Per nave ci vien talvolta, e non altronde, il male» (vv. 48-49)?", "Il pastore dice che il male arriva soltanto dal mare, con le navi. Lettura: è un colpo agli stranieri come l'Eroe, che sono arrivati proprio per nave; il mostro della leggenda non esiste, il male sì."],
+  ["Quali elementi della lingua danno al brano un tono epico?", "Gli epiteti omerici (altocinta, moltaccorto, vecchio Eroe), gli imperfetti arcaici (conoscea, sapea, dicea, seguiano, s'udian), le parole letterarie (pingui, rintronò, vagir) e il racconto in sequenze. Accanto, forme popolari come «e'», «ché», «poppa»."],
+  ["Che funzione ha la parola «nave» ai vv. 2 e 48?", "Apre e chiude il brano. All'inizio la nave è da custodire, alla fine è la strada del male. Lettura: la ripetizione fa un anello e rovescia il senso della parola."]
+];
+var QUIZ = [
+  { q: "Che cosa significa «e'» in «Dentro e' non era» (v. 8)?", o: ["Egli", "E poi", "Ecco", "Esso"], c: 0, w: "«E'» è una forma toscana per «egli»: «dentro egli non era»." },
+  { q: "Chi è l'«altocinta femmina» dei vv. 12-13?", o: ["La donna del pastore, con un bimbo al seno", "Una dea che protegge l'antro", "Una serva dell'Eroe", "La madre del gigante"], c: 0, w: "Esce dal recinto con il bimbo al seno e parla de «l'uomo»; al v. 26 va incontro al pastore e lo seguono i figli." },
+  { q: "Che cosa porta il pastore fuori dell'antro (vv. 23-25)?", o: ["Un grande carico di legna", "Un gregge di capretti", "Un'anfora di vino", "Un enorme masso"], c: 0, w: "«Un grande carico di selva»: legna del bosco. Come nell'Odissea, ma abbassato al lavoro quotidiano." },
+  { q: "Come dice l'Eroe di conoscere l'antro (vv. 33-35)?", o: ["Dal canto dei poeti vaganti", "Da un viaggio che ricorda bene", "Da una mappa dei marinai", "Dal racconto dei compagni"], c: 0, w: "Dice di conoscerlo «dal canto d'erranti aedi»: dalla poesia e non da un'esperienza dichiarata." },
+  { q: "Quale figura di ripetizione c'è in «di lontano, / molto lontano» (vv. 33-34)?", o: ["Anadiplosi", "Anastrofe", "Sineddoche", "Litote"], c: 0, w: "L'ultima parola di un verso è ripresa all'inizio del verso dopo: anadiplosi." },
+  { q: "Che cosa descrive il «savio» ai vv. 40-43?", o: ["Un monte con rimbombi di notte e una luce di fuoco in cima", "Il volto del gigante addormentato", "Una battaglia navale di notte", "Una stella caduta sul monte"], c: 0, w: "Rimbombi nella notte e un occhio di fuoco sulla cima: la lettura vulcanica è probabile, ma il testo non la dice." },
+  { q: "Perché la risposta «Nessuno» (v. 47) è ironica?", o: ["Perché è il nome con cui Odisseo ingannò il Ciclope e qui diventa una risposta letterale", "Perché il pastore riconosce Odisseo e lo deride", "Perché nessuno ascolta la domanda", "Perché il pastore è sordo"], c: 0, w: "Nell'Odissea «Nessuno» è il falso nome di Odisseo; qui il pastore risponde alla lettera, senza sapere il gioco di parole." },
+  { q: "Quale parola compare al v. 2 e di nuovo al v. 48?", o: ["Nave", "Antro", "Monte", "Occhio"], c: 0, w: "«Nave» apre e chiude il brano: prima è da custodire, poi è la via del male." },
+  { q: "Che metro ha il brano?", o: ["Endecasillabi sciolti, senza rima", "Terzine incatenate", "Ottave", "Sonetto"], c: 0, w: "Nel brano non si trovano rime: endecasillabi sciolti. Il v. 11 è più corto e va controllato sull'edizione." }
+];
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KIND = { s: "Suono", f: "Figura", c: "Tema o immagine", l: "Parola", a: "Odissea e rimandi" };
+  var LENSES = ["s", "f", "c", "l", "a"];
+  var RE = /\{\{([^|}]*)\|([sfcla])\|([^}]*)\}\}/g;
+  var state = { lenses: {}, pen: "x", marks: {}, size: 1.9, cur: 0, par: true, focus: null };
+  var ranges = [];
+
+  function tp(s) { return s.replace(/'/g, "’"); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function norm(s) { return s.toLowerCase().replace(/[’']/g, "").replace(/[^a-zàèéìòù]/g, ""); }
+
+  function words(parent, text, key) {
+    text.split(/(\s+)/).forEach(function (t, i) {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { parent.appendChild(document.createTextNode(t)); return; }
+      var w = el("span", "w", tp(t));
+      w.dataset.m = key + "w" + i;
+      w.dataset.s = norm(t);
+      parent.appendChild(w);
+    });
+  }
+  function buildVerse(raw, n) {
+    var v = el("span", "v");
+    if (n % 5 === 0) v.dataset.n = n;
+    var key = "v" + n, last = 0, m, idx = 0;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(raw)) !== null) {
+      if (m.index > last) words(v, raw.slice(last, m.index), key + "p" + idx++);
+      if (m[1]) {
+        var a = el("span", "a", tp(m[1]));
+        a.dataset.k = m[2]; a.dataset.note = tp(m[3]); a.dataset.m = key + "a" + idx++; a.dataset.s = norm(m[1]);
+        a.tabIndex = 0;
+        v.appendChild(a);
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < raw.length) words(v, raw.slice(last), key + "p" + idx++);
+    return v;
+  }
+
+  function buildPoem() {
+    var poem = $("poem"), n = 0;
+    poem.textContent = "";
+    SEQ.forEach(function (s, si) {
+      var sec = el("section", "seq");
+      sec.id = "seq-" + si;
+      var start = n + 1;
+      var body = el("div", "sbody");
+      s.st.forEach(function (st) {
+        var stz = el("div", "stanza"), vs = el("div", "verses");
+        st.forEach(function (raw) { n++; vs.appendChild(buildVerse(raw, n)); });
+        stz.appendChild(vs); body.appendChild(stz);
+      });
+      ranges[si] = [start, n];
+      var h = el("button", "seqhead");
+      h.type = "button";
+      h.appendChild(el("span", "sn", (si + 1) + ". " + s.t));
+      h.appendChild(el("span", "sr", "vv. " + start + "–" + n));
+      h.addEventListener("click", function () { selectSeq(si, true); });
+      sec.appendChild(h); sec.appendChild(body); poem.appendChild(sec);
+    });
+  }
+
+  function selectSeq(i, toggleFocus) {
+    state.cur = i;
+    if (toggleFocus) state.focus = (state.focus === i) ? null : i;
+    document.querySelectorAll(".seq").forEach(function (s, k) {
+      s.classList.toggle("cur", k === i);
+      s.classList.toggle("dim", state.focus !== null && k !== state.focus);
+    });
+    renderInfo();
+  }
+  function renderInfo() {
+    var s = SEQ[state.cur], box = $("seqinfo");
+    box.textContent = "";
+    box.appendChild(el("h2", null, "Sequenza " + (state.cur + 1) + " di " + SEQ.length));
+    box.appendChild(el("p", "ttl", s.t));
+    box.appendChild(el("p", "rng", "vv. " + ranges[state.cur][0] + "–" + ranges[state.cur][1]));
+    box.appendChild(el("p", null, tp(s.sum)));
+    var b = el("button", "btn", state.par ? "Nascondi la parafrasi" : "Mostra la parafrasi");
+    b.type = "button";
+    b.addEventListener("click", function () { state.par = !state.par; renderInfo(); });
+    box.appendChild(b);
+    if (state.par) { box.appendChild(el("h3", null, "Parafrasi")); box.appendChild(el("p", "par", tp(s.par))); }
+    box.appendChild(el("h3", null, "Da notare"));
+    var ul = el("ul");
+    s.da.forEach(function (d) { ul.appendChild(el("li", null, tp(d))); });
+    box.appendChild(ul);
+    var nav = el("div", "group");
+    nav.style.marginTop = "12px";
+    var pv = el("button", "btn", "← Precedente"), nx = el("button", "btn", "Successiva →");
+    pv.type = nx.type = "button";
+    pv.disabled = state.cur === 0; nx.disabled = state.cur === SEQ.length - 1;
+    pv.addEventListener("click", function () { goSeq(state.cur - 1); });
+    nx.addEventListener("click", function () { goSeq(state.cur + 1); });
+    nav.appendChild(pv); nav.appendChild(nx); box.appendChild(nav);
+  }
+  function goSeq(i) {
+    selectSeq(i, false);
+    var t = $("seq-" + i);
+    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function showNote(a) {
+    var c = $("cloud"); c.textContent = "";
+    c.appendChild(el("span", "tag " + a.dataset.k, KIND[a.dataset.k]));
+    c.appendChild(el("p", "word", "«" + a.textContent + "»"));
+    c.appendChild(el("p", null, a.dataset.note));
+    document.querySelectorAll("#poem .a.sel").forEach(function (x) { x.classList.remove("sel"); });
+    a.classList.add("sel");
+    var sec = a.closest(".seq");
+    if (sec) { var k = parseInt(sec.id.slice(4), 10); if (k !== state.cur) { selectSeq(k, false); } }
+  }
+  function lensClasses() {
+    var p = $("poem");
+    LENSES.forEach(function (k) { p.classList.toggle("lens-" + k, !!state.lenses[k]); });
+    document.querySelectorAll(".chip[data-k]").forEach(function (b) { b.setAttribute("aria-pressed", state.lenses[b.dataset.k] ? "true" : "false"); });
+  }
+  function applyMarks() {
+    document.querySelectorAll("#poem [data-m]").forEach(function (n) {
+      n.classList.remove("mk1", "mk2", "mk3");
+      if (state.marks[n.dataset.m]) n.classList.add("mk" + state.marks[n.dataset.m]);
+    });
+  }
+  function search(q) {
+    q = norm(q);
+    var hits = 0, ws = document.querySelectorAll("#poem [data-s]");
+    ws.forEach(function (w) {
+      var h = q.length >= 3 && w.dataset.s.indexOf(q) === 0;
+      w.classList.toggle("hit", h);
+      if (h) hits++;
+    });
+    $("cnt").textContent = q.length >= 3 ? hits + (hits === 1 ? " occorrenza" : " occorrenze") : "";
+  }
+
+  var TABS = ["testo", "guida", "glossario", "ripasso"];
+  function showTab(t) {
+    TABS.forEach(function (k) { $("p-" + k).hidden = k !== t; });
+    document.querySelectorAll("#nav button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.t === t ? "true" : "false"); });
+  }
+  function go(t) {
+    showTab(t);
+    if (location.hash !== "#" + t) { try { history.replaceState(null, "", "#" + t); } catch (e) {} }
+  }
+
+  function buildGuida() {
+    var g = $("guida");
+    var meta = el("div", "card");
+    meta.appendChild(el("h2", null, "In breve"));
+    meta.appendChild(el("p", null, tp(META.metro)));
+    g.appendChild(meta);
+    GUIDA.forEach(function (sec) {
+      var card = el("div", "card");
+      card.appendChild(el("h2", null, sec.h));
+      (sec.p || []).forEach(function (t) { card.appendChild(el("p", null, tp(t))); });
+      if (sec.cards) {
+        var w = el("div", "cards");
+        sec.cards.forEach(function (c) { var d = el("div", "c"); d.appendChild(el("h3", null, c[0])); d.appendChild(el("p", null, tp(c[1]))); w.appendChild(d); });
+        card.appendChild(w);
+      }
+      g.appendChild(card);
+    });
+    var map = el("div", "card");
+    map.appendChild(el("h2", null, "Mappa del brano"));
+    map.appendChild(el("p", "note", "Divisione in sequenze proposta per lo studio (non è del manuale). Tocca una sequenza per aprirla nel testo."));
+    var ul = el("ul", "map");
+    SEQ.forEach(function (s, i) {
+      var li = el("li"), b = el("button"); b.type = "button";
+      b.appendChild(el("span", "mn", String(i + 1)));
+      b.appendChild(el("span", "mt", s.t + " · vv. " + ranges[i][0] + "–" + ranges[i][1]));
+      b.appendChild(el("span", "ms", tp(s.sum)));
+      b.addEventListener("click", function () { go("testo"); setTimeout(function () { goSeq(i); }, 60); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    map.appendChild(ul); g.appendChild(map);
+  }
+
+  var gfilter = "all";
+  function buildGloss() {
+    var q = norm($("gq").value || ""), dl = $("gl");
+    dl.textContent = "";
+    GLOSS.slice().sort(function (a, b) { return norm(a[0]).localeCompare(norm(b[0])); }).forEach(function (e) {
+      var cat = e[1] === "f" ? "l" : e[1];
+      if (gfilter !== "all" && cat !== gfilter) return;
+      if (q && norm(e[0] + e[2]).indexOf(q) < 0) return;
+      var dt = el("dt", null, tp(e[0]));
+      dt.appendChild(el("span", "cat " + e[1], e[1] === "a" ? "Odissea" : e[1] === "f" ? "figura" : "parola"));
+      dl.appendChild(dt); dl.appendChild(el("dd", null, tp(e[2])));
+    });
+    if (!dl.children.length) dl.appendChild(el("dd", "hint", "Nessun risultato."));
+  }
+
+  function buildOpen() {
+    var o = $("open"); o.textContent = "";
+    OPEN.forEach(function (q) {
+      var box = el("div", "oq"); box.appendChild(el("p", "qt", tp(q[0])));
+      var b = el("button", "btn", "Mostra una risposta guida"); b.type = "button";
+      var a = el("p", "why", tp(q[1])); a.hidden = true;
+      b.addEventListener("click", function () { a.hidden = !a.hidden; b.textContent = a.hidden ? "Mostra una risposta guida" : "Nascondi"; });
+      box.appendChild(b); box.appendChild(a); o.appendChild(box);
+    });
+  }
+  var score = 0, answered = 0;
+  function shuffle(arr) {
+    var a = arr.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function buildQuiz() {
+    var qz = $("quiz"); qz.textContent = ""; score = 0; answered = 0; updScore();
+    QUIZ.forEach(function (q, qi) {
+      var box = el("div", "oq"); box.appendChild(el("p", "qt", (qi + 1) + ". " + tp(q.q)));
+      var why = el("p", "why"); why.hidden = true;
+      var opts = [];
+      var order = shuffle(q.o.map(function (t, oi) { return { t: t, ok: oi === q.c }; }));
+      order.forEach(function (it) {
+        var b = el("button", "opt", tp(it.t)); b.type = "button"; opts.push({ b: b, ok: it.ok });
+        b.addEventListener("click", function () {
+          opts.forEach(function (x) { x.b.disabled = true; if (x.ok) x.b.classList.add("ok"); });
+          if (!it.ok) b.classList.add("no"); else score++;
+          answered++; why.textContent = (it.ok ? "Giusto. " : "Non proprio. ") + tp(q.w); why.hidden = false; updScore();
+        });
+        box.appendChild(b);
+      });
+      box.appendChild(why); qz.appendChild(box);
+    });
+  }
+  function updScore() { $("score").textContent = answered ? ("Punteggio: " + score + " su " + answered + " risposte (" + QUIZ.length + " domande)") : (QUIZ.length + " domande a scelta multipla"); }
+
+  document.querySelectorAll(".chip[data-k]").forEach(function (b) {
+    b.addEventListener("click", function () { state.lenses[b.dataset.k] = !state.lenses[b.dataset.k]; lensClasses(); });
+  });
+  $("all").addEventListener("click", function () {
+    var on = !LENSES.every(function (k) { return state.lenses[k]; });
+    LENSES.forEach(function (k) { state.lenses[k] = on; }); lensClasses();
+  });
+  document.querySelectorAll(".pen").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.pen = b.dataset.p;
+      document.querySelectorAll(".pen").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      $("poem").classList.toggle("pen-on", state.pen !== "x");
+    });
+  });
+  $("clear").addEventListener("click", function () { state.marks = {}; applyMarks(); });
+  $("bigger").addEventListener("click", function () { state.size = Math.min(3.4, state.size + .2); document.documentElement.style.setProperty("--vs", state.size + "rem"); });
+  $("smaller").addEventListener("click", function () { state.size = Math.max(1.1, state.size - .2); document.documentElement.style.setProperty("--vs", state.size + "rem"); });
+  $("q").addEventListener("input", function (e) { search(e.target.value); });
+  $("gq").addEventListener("input", buildGloss);
+  document.querySelectorAll(".gf").forEach(function (b) {
+    b.addEventListener("click", function () {
+      gfilter = b.dataset.g;
+      document.querySelectorAll(".gf").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      buildGloss();
+    });
+  });
+  $("redo").addEventListener("click", buildQuiz);
+  document.querySelectorAll("#nav button").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.t); }); });
+  $("poem").addEventListener("click", function (e) {
+    var t = e.target.closest(".w, .a");
+    if (!t) return;
+    if (state.pen !== "x") {
+      if (state.marks[t.dataset.m] === state.pen) delete state.marks[t.dataset.m]; else state.marks[t.dataset.m] = state.pen;
+      applyMarks(); return;
+    }
+    if (t.classList.contains("a") && state.lenses[t.dataset.k]) showNote(t);
+  });
+  $("poem").addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("a") && state.pen === "x" && state.lenses[e.target.dataset.k]) { e.preventDefault(); showNote(e.target); }
+  });
+  window.addEventListener("hashchange", function () { var t = location.hash.slice(1); if (TABS.indexOf(t) >= 0) showTab(t); });
+
+  buildPoem(); buildGuida(); buildGloss(); buildOpen(); buildQuiz();
+  selectSeq(0, false);
+  var t0 = location.hash.slice(1);
+  showTab(TABS.indexOf(t0) >= 0 ? t0 : "testo");
+})();
+</script>
+
+</body></html>
